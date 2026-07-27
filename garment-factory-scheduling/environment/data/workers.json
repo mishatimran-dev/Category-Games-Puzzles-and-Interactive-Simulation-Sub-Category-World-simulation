@@ -1,0 +1,30 @@
+[
+  {
+    "worker_id": "W_ANA",
+    "available_from": 0,
+    "available_to": 480,
+    "efficiency_percent": {
+      "CUT": 125,
+      "SEW": 80
+    }
+  },
+  {
+    "worker_id": "W_BEN",
+    "available_from": 0,
+    "available_to": 480,
+    "efficiency_percent": {
+      "CUT": 100,
+      "SEW": 100,
+      "FINISH": 100
+    }
+  },
+  {
+    "worker_id": "W_CARA",
+    "available_from": 120,
+    "available_to": 480,
+    "efficiency_percent": {
+      "SEW": 125,
+      "FINISH": 110
+    }
+  }
+]

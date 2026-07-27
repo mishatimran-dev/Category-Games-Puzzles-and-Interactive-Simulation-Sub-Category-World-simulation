@@ -1,0 +1,26 @@
+[
+  {
+    "machine_id": "M_CUT",
+    "operation_types": ["CUT"],
+    "available_from": 0,
+    "available_to": 480
+  },
+  {
+    "machine_id": "M_SEW1",
+    "operation_types": ["SEW"],
+    "available_from": 0,
+    "available_to": 480
+  },
+  {
+    "machine_id": "M_MULTI",
+    "operation_types": ["SEW", "FINISH"],
+    "available_from": 90,
+    "available_to": 480
+  },
+  {
+    "machine_id": "M_FIN",
+    "operation_types": ["FINISH"],
+    "available_from": 0,
+    "available_to": 420
+  }
+]

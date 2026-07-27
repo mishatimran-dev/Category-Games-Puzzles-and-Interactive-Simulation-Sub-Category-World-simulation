@@ -1,0 +1,14 @@
+{
+  "must_match_optimum_exactly": [
+    "tier1_completed",
+    "tier2_completed",
+    "tier3_completed",
+    "weighted_tardiness"
+  ],
+  "absolute_tolerances": {
+    "unfinished_minutes": 0,
+    "setup_minutes": 0,
+    "worker_idle_minutes": 10,
+    "machine_idle_minutes": 10
+  }
+}

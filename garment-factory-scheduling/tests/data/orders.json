@@ -1,0 +1,72 @@
+[
+  {
+    "order_id": "ORD-A",
+    "tier": 1,
+    "style": "DRESS",
+    "due_time": 430,
+    "inspection_code": 40,
+    "materials": { "THREAD": 18, "FABRIC_DRESS": 35 },
+    "operations": [
+      { "op_id": "A-CUT", "type": "CUT", "base_time": 45, "requires_inspection": false },
+      { "op_id": "A-SEW", "type": "SEW", "base_time": 90, "requires_inspection": true },
+      { "op_id": "A-FIN", "type": "FINISH", "base_time": 30, "requires_inspection": false }
+    ],
+    "rework_operation": { "op_id": "A-RW", "type": "SEW", "base_time": 25 }
+  },
+  {
+    "order_id": "ORD-B",
+    "tier": 2,
+    "style": "TEE",
+    "due_time": 250,
+    "inspection_code": 7,
+    "materials": { "THREAD": 8, "FABRIC_TEE": 20 },
+    "operations": [
+      { "op_id": "B-CUT", "type": "CUT", "base_time": 20, "requires_inspection": false },
+      { "op_id": "B-SEW", "type": "SEW", "base_time": 40, "requires_inspection": true },
+      { "op_id": "B-FIN", "type": "FINISH", "base_time": 15, "requires_inspection": false }
+    ],
+    "rework_operation": { "op_id": "B-RW", "type": "SEW", "base_time": 15 }
+  },
+  {
+    "order_id": "ORD-C",
+    "tier": 2,
+    "style": "TEE",
+    "due_time": 320,
+    "inspection_code": 23,
+    "materials": { "THREAD": 10, "FABRIC_TEE": 24 },
+    "operations": [
+      { "op_id": "C-CUT", "type": "CUT", "base_time": 25, "requires_inspection": false },
+      { "op_id": "C-SEW", "type": "SEW", "base_time": 50, "requires_inspection": true },
+      { "op_id": "C-FIN", "type": "FINISH", "base_time": 20, "requires_inspection": false }
+    ],
+    "rework_operation": { "op_id": "C-RW", "type": "SEW", "base_time": 18 }
+  },
+  {
+    "order_id": "ORD-D",
+    "tier": 3,
+    "style": "HOODIE",
+    "due_time": 470,
+    "inspection_code": 30,
+    "materials": { "THREAD": 14, "FABRIC_HOODIE": 25 },
+    "operations": [
+      { "op_id": "D-CUT", "type": "CUT", "base_time": 30, "requires_inspection": false },
+      { "op_id": "D-SEW", "type": "SEW", "base_time": 60, "requires_inspection": true },
+      { "op_id": "D-FIN", "type": "FINISH", "base_time": 25, "requires_inspection": false }
+    ],
+    "rework_operation": { "op_id": "D-RW", "type": "SEW", "base_time": 20 }
+  },
+  {
+    "order_id": "ORD-E",
+    "tier": 3,
+    "style": "TEE",
+    "due_time": 210,
+    "inspection_code": 11,
+    "materials": { "THREAD": 6, "FABRIC_TEE": 16 },
+    "operations": [
+      { "op_id": "E-CUT", "type": "CUT", "base_time": 15, "requires_inspection": false },
+      { "op_id": "E-SEW", "type": "SEW", "base_time": 30, "requires_inspection": true },
+      { "op_id": "E-FIN", "type": "FINISH", "base_time": 10, "requires_inspection": false }
+    ],
+    "rework_operation": { "op_id": "E-RW", "type": "SEW", "base_time": 10 }
+  }
+]

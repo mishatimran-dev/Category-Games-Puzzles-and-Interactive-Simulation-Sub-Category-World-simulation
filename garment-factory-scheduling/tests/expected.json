@@ -1,0 +1,19 @@
+{
+  "comment": "Proven lexicographic optimum for this instance, produced by the exact CP-SAT reference model (solution/solver.py) with per-level optimality proofs. Tolerances mirror /app/data/acceptance.json.",
+  "optimal_objective": {
+    "tier1_completed": 1,
+    "tier2_completed": 2,
+    "tier3_completed": 1,
+    "weighted_tardiness": 0,
+    "unfinished_minutes": 55,
+    "setup_minutes": 120,
+    "worker_idle_minutes": 775,
+    "machine_idle_minutes": 1105
+  },
+  "absolute_tolerances": {
+    "unfinished_minutes": 0,
+    "setup_minutes": 0,
+    "worker_idle_minutes": 10,
+    "machine_idle_minutes": 10
+  }
+}

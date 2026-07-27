@@ -1,0 +1,6 @@
+{
+  "IDLE": { "TEE": 10, "HOODIE": 15, "DRESS": 20 },
+  "TEE": { "TEE": 0, "HOODIE": 20, "DRESS": 25 },
+  "HOODIE": { "TEE": 15, "HOODIE": 0, "DRESS": 30 },
+  "DRESS": { "TEE": 20, "HOODIE": 25, "DRESS": 0 }
+}

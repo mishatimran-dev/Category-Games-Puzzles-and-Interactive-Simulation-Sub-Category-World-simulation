@@ -1,0 +1,11 @@
+{
+  "shift_start": 0,
+  "shift_end": 480,
+  "max_open_orders": 2,
+  "materials": {
+    "THREAD": 55,
+    "FABRIC_TEE": 70,
+    "FABRIC_DRESS": 35,
+    "FABRIC_HOODIE": 25
+  }
+}

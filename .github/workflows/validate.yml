@@ -1,0 +1,40 @@
+name: validate-task
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  oracle-passes:
+    name: Oracle solution passes verifier
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build environment image
+        run: docker build -t dynamo-garment-factory environment
+      - name: Run oracle solution
+        run: |
+          docker run --name oracle -d dynamo-garment-factory sleep infinity
+          docker cp solution oracle:/solution
+          docker cp tests oracle:/tests
+          docker exec oracle bash /solution/solve.sh
+      - name: Verify oracle outputs (all tests must pass)
+        run: docker exec oracle bash /tests/run-tests.sh
+
+  null-agent-fails:
+    name: Null agent fails verifier
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build environment image
+        run: docker build -t dynamo-garment-factory environment
+      - name: Verify tests fail when no work is done
+        run: |
+          docker run --name nullagent -d dynamo-garment-factory sleep infinity
+          docker cp tests nullagent:/tests
+          if docker exec nullagent bash /tests/run-tests.sh; then
+            echo "ERROR: verifier passed with no solution present"
+            exit 1
+          fi
+          echo "OK: verifier fails without a solution"

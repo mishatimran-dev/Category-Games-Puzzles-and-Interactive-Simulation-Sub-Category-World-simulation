@@ -1,0 +1,226 @@
+{
+  "orders": [
+    {
+      "order_id": "O1",
+      "customer": "APEX Outfitters",
+      "tier": 1,
+      "style": "JKT",
+      "fabric": "DENIM",
+      "fabric_units": 30,
+      "due_min": 160,
+      "inspection_code": 17,
+      "operations": [
+        {
+          "operation_id": "O1-CUT",
+          "type": "CUT",
+          "base_min": 35
+        },
+        {
+          "operation_id": "O1-SEW",
+          "type": "SEW",
+          "base_min": 80
+        },
+        {
+          "operation_id": "O1-INSPECT",
+          "type": "INSPECT",
+          "base_min": 20
+        },
+        {
+          "operation_id": "O1-FINISH",
+          "type": "FINISH",
+          "base_min": 25
+        }
+      ],
+      "rework_operation": {
+        "operation_id": "O1-REWORK",
+        "type": "REWORK",
+        "base_min": 35
+      }
+    },
+    {
+      "order_id": "O2",
+      "customer": "Boreal Denim Co.",
+      "tier": 1,
+      "style": "DNM",
+      "fabric": "DENIM",
+      "fabric_units": 40,
+      "due_min": 420,
+      "inspection_code": 40,
+      "operations": [
+        {
+          "operation_id": "O2-CUT",
+          "type": "CUT",
+          "base_min": 30
+        },
+        {
+          "operation_id": "O2-SEW",
+          "type": "SEW",
+          "base_min": 70
+        },
+        {
+          "operation_id": "O2-INSPECT",
+          "type": "INSPECT",
+          "base_min": 15
+        },
+        {
+          "operation_id": "O2-FINISH",
+          "type": "FINISH",
+          "base_min": 20
+        }
+      ],
+      "rework_operation": {
+        "operation_id": "O2-REWORK",
+        "type": "REWORK",
+        "base_min": 30
+      }
+    },
+    {
+      "order_id": "O3",
+      "customer": "Crest Team Apparel",
+      "tier": 2,
+      "style": "TSH",
+      "fabric": "JERSEY",
+      "fabric_units": 25,
+      "due_min": 120,
+      "inspection_code": 8,
+      "operations": [
+        {
+          "operation_id": "O3-CUT",
+          "type": "CUT",
+          "base_min": 20
+        },
+        {
+          "operation_id": "O3-SEW",
+          "type": "SEW",
+          "base_min": 45
+        },
+        {
+          "operation_id": "O3-INSPECT",
+          "type": "INSPECT",
+          "base_min": 10
+        },
+        {
+          "operation_id": "O3-FINISH",
+          "type": "FINISH",
+          "base_min": 15
+        }
+      ],
+      "rework_operation": {
+        "operation_id": "O3-REWORK",
+        "type": "REWORK",
+        "base_min": 20
+      }
+    },
+    {
+      "order_id": "O4",
+      "customer": "Dune Workwear",
+      "tier": 2,
+      "style": "JKT",
+      "fabric": "CANVAS",
+      "fabric_units": 25,
+      "due_min": 300,
+      "inspection_code": 25,
+      "operations": [
+        {
+          "operation_id": "O4-CUT",
+          "type": "CUT",
+          "base_min": 25
+        },
+        {
+          "operation_id": "O4-SEW",
+          "type": "SEW",
+          "base_min": 55
+        },
+        {
+          "operation_id": "O4-INSPECT",
+          "type": "INSPECT",
+          "base_min": 12
+        },
+        {
+          "operation_id": "O4-FINISH",
+          "type": "FINISH",
+          "base_min": 18
+        }
+      ],
+      "rework_operation": {
+        "operation_id": "O4-REWORK",
+        "type": "REWORK",
+        "base_min": 25
+      }
+    },
+    {
+      "order_id": "O5",
+      "customer": "Ember Athletics",
+      "tier": 3,
+      "style": "TSH",
+      "fabric": "JERSEY",
+      "fabric_units": 30,
+      "due_min": 60,
+      "inspection_code": 12,
+      "operations": [
+        {
+          "operation_id": "O5-CUT",
+          "type": "CUT",
+          "base_min": 18
+        },
+        {
+          "operation_id": "O5-SEW",
+          "type": "SEW",
+          "base_min": 40
+        },
+        {
+          "operation_id": "O5-INSPECT",
+          "type": "INSPECT",
+          "base_min": 10
+        },
+        {
+          "operation_id": "O5-FINISH",
+          "type": "FINISH",
+          "base_min": 12
+        }
+      ],
+      "rework_operation": {
+        "operation_id": "O5-REWORK",
+        "type": "REWORK",
+        "base_min": 18
+      }
+    },
+    {
+      "order_id": "O6",
+      "customer": "Flint Uniform Supply",
+      "tier": 3,
+      "style": "DNM",
+      "fabric": "CANVAS",
+      "fabric_units": 25,
+      "due_min": 260,
+      "inspection_code": 9,
+      "operations": [
+        {
+          "operation_id": "O6-CUT",
+          "type": "CUT",
+          "base_min": 22
+        },
+        {
+          "operation_id": "O6-SEW",
+          "type": "SEW",
+          "base_min": 50
+        },
+        {
+          "operation_id": "O6-INSPECT",
+          "type": "INSPECT",
+          "base_min": 10
+        },
+        {
+          "operation_id": "O6-FINISH",
+          "type": "FINISH",
+          "base_min": 15
+        }
+      ],
+      "rework_operation": {
+        "operation_id": "O6-REWORK",
+        "type": "REWORK",
+        "base_min": 22
+      }
+    }
+  ]
+}

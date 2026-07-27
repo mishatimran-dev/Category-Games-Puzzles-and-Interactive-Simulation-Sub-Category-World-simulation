@@ -47,3 +47,17 @@ docker exec oracle bash /tests/run-tests.sh   # must pass
 
 The `null-agent-fails` CI job additionally checks that the verifier fails when
 no solution is produced.
+
+## Additional variant: `tasks/garment-factory-scheduling`
+
+An independently built second instance of the same proposal, kept alongside
+the primary root-level task above. It uses a stdlib-only exact
+branch-and-bound oracle (~0.3 s, no CP-SAT dependency), a different
+deterministic instance (`gf-01`: JKT fabric stock makes the Tier-1 and Tier-3
+jacket orders mutually exclusive; a WIP cap gates the fourth cut; a late
+worker window and changeover matrices defeat EDD/SPT dispatch), and its own
+independent verifier with published absolute acceptance tolerances in
+`environment/data/instance_meta.json`. See
+`tasks/garment-factory-scheduling/solution/NOTES.md` for the optimality
+argument and cross-checks. The root-level CI workflow validates only the
+primary task.

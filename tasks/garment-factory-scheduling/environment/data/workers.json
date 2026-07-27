@@ -1,0 +1,30 @@
+[
+  {
+    "worker_id": "W1",
+    "available": [0, 480],
+    "machines": ["M1"],
+    "efficiency": {"CUT": 125},
+    "styles": ["TEE", "POLO", "JKT"]
+  },
+  {
+    "worker_id": "W2",
+    "available": [0, 480],
+    "machines": ["M2"],
+    "efficiency": {"SEW": 120},
+    "styles": ["TEE", "POLO", "JKT"]
+  },
+  {
+    "worker_id": "W3",
+    "available": [60, 480],
+    "machines": ["M3"],
+    "efficiency": {"SEW": 100},
+    "styles": ["TEE", "POLO"]
+  },
+  {
+    "worker_id": "W4",
+    "available": [0, 470],
+    "machines": ["M4"],
+    "efficiency": {"INSPECT": 100, "PACK": 110, "REWORK": 100},
+    "styles": ["TEE", "POLO", "JKT"]
+  }
+]

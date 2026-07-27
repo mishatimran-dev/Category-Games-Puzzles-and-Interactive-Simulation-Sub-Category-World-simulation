@@ -1,0 +1,82 @@
+[
+  {
+    "order_id": "O1",
+    "tier": 1,
+    "style": "JKT",
+    "due_time": 320,
+    "inspection_code": 37,
+    "fabric": "JKT_SHELL",
+    "fabric_units": 18,
+    "operations": [
+      {"op_id": "O1-CUT", "type": "CUT", "base_time": 30},
+      {"op_id": "O1-SEW", "type": "SEW", "base_time": 90},
+      {"op_id": "O1-INS", "type": "INSPECT", "base_time": 15},
+      {"op_id": "O1-PACK", "type": "PACK", "base_time": 20}
+    ],
+    "rework_operation": {"op_id": "O1-RWK", "type": "REWORK", "base_time": 12}
+  },
+  {
+    "order_id": "O2",
+    "tier": 1,
+    "style": "TEE",
+    "due_time": 235,
+    "inspection_code": 15,
+    "fabric": "TEE_JERSEY",
+    "fabric_units": 8,
+    "operations": [
+      {"op_id": "O2-CUT", "type": "CUT", "base_time": 20},
+      {"op_id": "O2-SEW", "type": "SEW", "base_time": 60},
+      {"op_id": "O2-INS", "type": "INSPECT", "base_time": 10},
+      {"op_id": "O2-PACK", "type": "PACK", "base_time": 15}
+    ],
+    "rework_operation": {"op_id": "O2-RWK", "type": "REWORK", "base_time": 12}
+  },
+  {
+    "order_id": "O3",
+    "tier": 2,
+    "style": "POLO",
+    "due_time": 375,
+    "inspection_code": 40,
+    "fabric": "POLO_PIQUE",
+    "fabric_units": 10,
+    "operations": [
+      {"op_id": "O3-CUT", "type": "CUT", "base_time": 25},
+      {"op_id": "O3-SEW", "type": "SEW", "base_time": 75},
+      {"op_id": "O3-INS", "type": "INSPECT", "base_time": 12},
+      {"op_id": "O3-PACK", "type": "PACK", "base_time": 15}
+    ],
+    "rework_operation": {"op_id": "O3-RWK", "type": "REWORK", "base_time": 14}
+  },
+  {
+    "order_id": "O4",
+    "tier": 2,
+    "style": "TEE",
+    "due_time": 430,
+    "inspection_code": 22,
+    "fabric": "TEE_JERSEY",
+    "fabric_units": 9,
+    "operations": [
+      {"op_id": "O4-CUT", "type": "CUT", "base_time": 20},
+      {"op_id": "O4-SEW", "type": "SEW", "base_time": 55},
+      {"op_id": "O4-INS", "type": "INSPECT", "base_time": 10},
+      {"op_id": "O4-PACK", "type": "PACK", "base_time": 12}
+    ],
+    "rework_operation": {"op_id": "O4-RWK", "type": "REWORK", "base_time": 10}
+  },
+  {
+    "order_id": "O5",
+    "tier": 3,
+    "style": "JKT",
+    "due_time": 480,
+    "inspection_code": 30,
+    "fabric": "JKT_SHELL",
+    "fabric_units": 25,
+    "operations": [
+      {"op_id": "O5-CUT", "type": "CUT", "base_time": 35},
+      {"op_id": "O5-SEW", "type": "SEW", "base_time": 100},
+      {"op_id": "O5-INS", "type": "INSPECT", "base_time": 15},
+      {"op_id": "O5-PACK", "type": "PACK", "base_time": 20}
+    ],
+    "rework_operation": {"op_id": "O5-RWK", "type": "REWORK", "base_time": 15}
+  }
+]

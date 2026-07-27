@@ -8,5 +8,5 @@ Category: Games Puzzles and Interactive Simulation Sub-Category: World simulatio
   must produce a production schedule whose lexicographic objective tuple
   matches a proven CP-SAT optimum; a standalone verifier reconstructs the
   full timeline from the submitted schedule and never trusts reported
-  totals. Validated locally: oracle solution reward 1.0, empty (nop) run
-  reward 0.0. CI: `.github/workflows/validate-task.yml`.
+  totals. Validated with the harbor CLI: oracle solution reward 1.0, empty
+  (nop) run reward 0.0. CI: `.github/workflows/validate.yml`.

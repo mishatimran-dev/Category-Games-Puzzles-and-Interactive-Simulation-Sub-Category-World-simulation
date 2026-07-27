@@ -1,9 +1,0 @@
-{
-  "comment": "Sequence-dependent setup minutes applied on every machine. Rows are the machine's current style state (IDLE = machine has not processed anything in this shift). Columns are the style of the next task.",
-  "matrix": {
-    "IDLE":  {"DNM": 15, "TSH": 10, "JKT": 20},
-    "DNM":   {"DNM": 0,  "TSH": 12, "JKT": 18},
-    "TSH":   {"DNM": 14, "TSH": 0,  "JKT": 16},
-    "JKT":   {"DNM": 10, "TSH": 8,  "JKT": 0}
-  }
-}

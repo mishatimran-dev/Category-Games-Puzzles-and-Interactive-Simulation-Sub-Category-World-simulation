@@ -1,9 +1,0 @@
-{
-  "machines": [
-    {"machine_id": "M1", "name": "Cutting table",     "operation_types": ["CUT"],            "available_from_min": 0,  "available_until_min": 480},
-    {"machine_id": "M2", "name": "Sewing line A",     "operation_types": ["SEW", "REWORK"],  "available_from_min": 0,  "available_until_min": 480},
-    {"machine_id": "M3", "name": "Sewing line B",     "operation_types": ["SEW", "REWORK"],  "available_from_min": 60, "available_until_min": 480},
-    {"machine_id": "M4", "name": "Finishing station", "operation_types": ["FINISH"],         "available_from_min": 0,  "available_until_min": 480},
-    {"machine_id": "M5", "name": "Inspection booth",  "operation_types": ["INSPECT"],        "available_from_min": 0,  "available_until_min": 420}
-  ]
-}

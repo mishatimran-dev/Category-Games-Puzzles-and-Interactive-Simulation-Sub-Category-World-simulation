@@ -1,0 +1,19 @@
+{
+  "instance_id": "gf-01",
+  "acceptance": {
+    "exact_objectives": [
+      "tier1_completed",
+      "tier2_completed",
+      "tier3_completed",
+      "weighted_tardiness"
+    ],
+    "tolerances": {
+      "unfinished_minutes": 0,
+      "setup_minutes": 0,
+      "worker_idle_minutes": 10,
+      "machine_idle_minutes": 10
+    },
+    "note": "Objectives 1-4 must match the proven optimum exactly. Objectives 5-8 must not exceed the proven optimum by more than the listed absolute tolerance (in minutes). Lower values than the optimum, if achievable, are also accepted. The schedule signature tie-breaker is NOT enforced: any feasible schedule whose verified objective tuple satisfies these criteria passes."
+  },
+  "run_script_time_limit_sec": 600
+}

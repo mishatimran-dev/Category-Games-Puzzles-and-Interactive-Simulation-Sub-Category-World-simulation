@@ -1,0 +1,50 @@
+[
+  {
+    "machine_id": "M1",
+    "supported_ops": ["CUT"],
+    "available": [0, 480],
+    "worker_assisted_setup": false,
+    "setup_matrix": {
+      "IDLE": {"TEE": 6, "POLO": 6, "JKT": 6},
+      "TEE": {"TEE": 0, "POLO": 8, "JKT": 10},
+      "POLO": {"TEE": 8, "POLO": 0, "JKT": 10},
+      "JKT": {"TEE": 10, "POLO": 10, "JKT": 0}
+    }
+  },
+  {
+    "machine_id": "M2",
+    "supported_ops": ["SEW"],
+    "available": [0, 480],
+    "worker_assisted_setup": true,
+    "setup_matrix": {
+      "IDLE": {"TEE": 12, "POLO": 12, "JKT": 12},
+      "TEE": {"TEE": 0, "POLO": 15, "JKT": 20},
+      "POLO": {"TEE": 15, "POLO": 0, "JKT": 20},
+      "JKT": {"TEE": 20, "POLO": 20, "JKT": 0}
+    }
+  },
+  {
+    "machine_id": "M3",
+    "supported_ops": ["SEW"],
+    "available": [30, 480],
+    "worker_assisted_setup": true,
+    "setup_matrix": {
+      "IDLE": {"TEE": 12, "POLO": 12, "JKT": 12},
+      "TEE": {"TEE": 0, "POLO": 15, "JKT": 20},
+      "POLO": {"TEE": 15, "POLO": 0, "JKT": 20},
+      "JKT": {"TEE": 20, "POLO": 20, "JKT": 0}
+    }
+  },
+  {
+    "machine_id": "M4",
+    "supported_ops": ["INSPECT", "PACK", "REWORK"],
+    "available": [0, 480],
+    "worker_assisted_setup": false,
+    "setup_matrix": {
+      "IDLE": {"TEE": 4, "POLO": 4, "JKT": 4},
+      "TEE": {"TEE": 0, "POLO": 5, "JKT": 5},
+      "POLO": {"TEE": 5, "POLO": 0, "JKT": 5},
+      "JKT": {"TEE": 5, "POLO": 5, "JKT": 0}
+    }
+  }
+]

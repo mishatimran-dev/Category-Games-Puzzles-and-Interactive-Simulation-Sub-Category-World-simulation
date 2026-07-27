@@ -1,0 +1,9 @@
+{
+  "shift_end": 480,
+  "wip_cap": 3,
+  "materials": {
+    "TEE_JERSEY": 20,
+    "POLO_PIQUE": 10,
+    "JKT_SHELL": 40
+  }
+}

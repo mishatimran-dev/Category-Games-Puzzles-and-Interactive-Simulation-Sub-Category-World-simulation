@@ -1,0 +1,9 @@
+{
+  "comment": "Sequence-dependent setup minutes applied on every machine. Rows are the machine's current style state (IDLE = machine has not processed anything in this shift). Columns are the style of the next task.",
+  "matrix": {
+    "IDLE": {"SHT": 12, "PNT": 18, "CAP": 8},
+    "SHT":  {"SHT": 0,  "PNT": 16, "CAP": 11},
+    "PNT":  {"PNT": 0,  "SHT": 13, "CAP": 20},
+    "CAP":  {"CAP": 0,  "SHT": 9,  "PNT": 15}
+  }
+}

@@ -5,36 +5,63 @@ on:
   pull_request:
   workflow_dispatch:
 
-jobs:
-  oracle-passes:
-    name: Oracle solution passes verifier
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build environment image
-        run: docker build -t dynamo-garment-factory environment
-      - name: Run oracle solution
-        run: |
-          docker run --name oracle -d dynamo-garment-factory sleep infinity
-          docker cp solution oracle:/solution
-          docker cp tests oracle:/tests
-          docker exec oracle bash /solution/solve.sh
-      - name: Verify oracle outputs (all tests must pass)
-        run: docker exec oracle bash /tests/run-tests.sh
+env:
+  IMAGE: dynamo-garment-factory
 
-  null-agent-fails:
-    name: Null agent fails verifier
+jobs:
+  harbor:
+    name: Harbor oracle / nop (pass@k)
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Build environment image
-        run: docker build -t dynamo-garment-factory environment
-      - name: Verify tests fail when no work is done
+
+      - name: Install the harbor CLI
         run: |
-          docker run --name nullagent -d dynamo-garment-factory sleep infinity
-          docker cp tests nullagent:/tests
-          if docker exec nullagent bash /tests/run-tests.sh; then
-            echo "ERROR: verifier passed with no solution present"
-            exit 1
-          fi
-          echo "OK: verifier fails without a solution"
+          pipx install harbor
+          harbor --version
+
+      - name: Oracle solution must score reward 1
+        run: |
+          harbor run -a oracle -p . -k 3 \
+            --jobs-dir jobs --job-name oracle -q -y
+
+      - name: Null agent must score reward 0
+        run: |
+          harbor run -a nop -p . -k 1 \
+            --jobs-dir jobs --job-name nop -q -y
+
+      - name: Report pass@k
+        run: python3 .github/scripts/summarize_harbor.py jobs/oracle jobs/nop
+
+      - name: Upload harbor job results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harbor-jobs
+          path: jobs/
+          if-no-files-found: ignore
+
+  verifier-soundness:
+    name: Verifier rejects cheating and suboptimal submissions
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build environment image
+        run: docker build -t "$IMAGE" environment
+
+      - name: Run the oracle solution
+        run: |
+          docker run --name adversary -d "$IMAGE" sleep infinity
+          docker cp solution adversary:/solution
+          docker exec adversary bash /solution/solve.sh
+
+      - name: Every adversarial submission must be rejected
+        # The tests land only after the solution has run, mirroring the way
+        # Harbor scores a finished agent session.
+        run: |
+          docker cp tests adversary:/tests
+          docker cp validation adversary:/validation
+          docker exec adversary bash /validation/adversarial.sh

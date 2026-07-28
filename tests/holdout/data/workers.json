@@ -1,0 +1,29 @@
+{
+  "workers": [
+    {
+      "worker_id": "P1", "name": "Ada",
+      "available_from_min": 0, "available_until_min": 510,
+      "efficiency_percent": {"CUT": 110, "SEW": 95}
+    },
+    {
+      "worker_id": "P2", "name": "Bo",
+      "available_from_min": 0, "available_until_min": 420,
+      "efficiency_percent": {"SEW": 130, "REWORK": 105}
+    },
+    {
+      "worker_id": "P3", "name": "Chen",
+      "available_from_min": 60, "available_until_min": 510,
+      "efficiency_percent": {"SEW": 90, "INSPECT": 120, "FINISH": 100}
+    },
+    {
+      "worker_id": "P4", "name": "Dara",
+      "available_from_min": 0, "available_until_min": 330,
+      "efficiency_percent": {"CUT": 90, "FINISH": 115, "REWORK": 130}
+    },
+    {
+      "worker_id": "P5", "name": "Eli",
+      "available_from_min": 120, "available_until_min": 510,
+      "efficiency_percent": {"CUT": 135, "INSPECT": 85, "FINISH": 80}
+    }
+  ]
+}

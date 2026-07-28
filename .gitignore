@@ -1,2 +1,7 @@
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# Harbor
+jobs/
+dist.tar.gz

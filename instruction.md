@@ -6,10 +6,15 @@ order book, under tightly coupled worker, machine, material, and
 work-in-progress constraints.
 
 This is a deterministic constraint puzzle. Every rule is specified exactly in
-this document. There is no randomness and no hidden data: the verifier
+this document; there is no randomness and no hidden rule. The verifier
 reconstructs the entire timeline from your submitted schedule and the input
 files, recomputes every metric itself, and compares your schedule's objective
 tuple against the proven optimum for this instance.
+
+It then re-runs your solver against a **held-out instance you have never
+seen** — same rules, different data — and requires an optimal schedule for
+that one too. Build a general solver, not an answer for this instance. See
+"Generalization" below for the exact contract.
 
 ## Input files (do not modify them)
 
@@ -165,8 +170,60 @@ verifier's own reconstruction of your `schedule.csv` exactly.
 
 ### 3. `/app/solve.sh`
 
-An executable script that regenerates `schedule.csv` and `report.json` from
-`/app/data` (so your work is reproducible).
+An executable script that regenerates `schedule.csv` and `report.json`. It
+**must** accept two optional positional arguments:
+
+```
+/app/solve.sh [DATA_DIR] [OUT_DIR]
+```
+
+- `DATA_DIR` — directory holding the five input files, default `/app/data`.
+- `OUT_DIR` — directory to write `schedule.csv` and `report.json` into,
+  default `/app`.
+
+So `/app/solve.sh` with no arguments must reproduce your submitted outputs,
+and `/app/solve.sh /some/other/data /some/out` must solve *that* instance and
+write both files into `/some/out`. Read the instance only from `DATA_DIR`;
+write outputs only into `OUT_DIR`.
+
+## Generalization: your solver is re-run on an unseen instance
+
+**This is the part most submissions get wrong, so read it carefully.**
+
+After checking your submitted files, the verifier runs your `/app/solve.sh`
+twice more:
+
+1. against `/app/data` (reproducibility), and
+2. against a **held-out instance you have never seen**, in a directory
+   supplied on the command line.
+
+Both runs must produce a feasible, optimal schedule for the instance they were
+given. Consequences:
+
+- Hard-coding this instance's answer, or shipping a `solve.sh` that ignores its
+  arguments and reprints a stored file, **fails**.
+- Reading the instance from anywhere other than `DATA_DIR` — including
+  hard-wiring `/app/data` — **fails**.
+
+The held-out instance obeys **exactly** the rules in this document. Nothing new
+is introduced. Only the data differs, and it differs freely:
+
+- different numbers of orders, workers, and machines;
+- different style codes, fabric names, and operation identifiers (do not assume
+  the strings in this instance, e.g. `DNM` or `DENIM`, appear at all);
+- different shift length, WIP cap, availability windows, efficiencies,
+  setup matrix values, due dates, tiers, and inspection codes;
+- a different set of orders requiring rework, and different machines eligible
+  for each operation type.
+
+The operation types (`CUT`, `SEW`, `INSPECT`, `FINISH`, `REWORK`), the chain
+order, the rework rule (`inspection_code % 5 == 0`, inserted after `INSPECT`),
+the tier weights (100/10/1), the duration formula, and the eight-component
+lexicographic objective are all fixed and will not change.
+
+Each of the two re-runs is given its own wall-clock budget of **600 seconds**;
+exceeding it fails that run. The held-out instance is comparable in size to
+this one, and the reference solver proves optimality on it in under 5 seconds.
 
 ## Acceptance criteria
 
@@ -179,6 +236,10 @@ Your submission passes only if **all** of the following hold:
    here).
 4. Objective components 7–8 are within the absolute tolerances published in
    `factory.json` (`acceptance_tolerances`) of the reference optimum.
+5. Re-running `/app/solve.sh` on `/app/data` reproduces outputs that still meet
+   criteria 1–4.
+6. Running `/app/solve.sh` on the held-out instance produces outputs that meet
+   the same criteria against *that* instance's proven optimum.
 
 A locally sensible dispatch heuristic will not pass. Expect to need real
 optimization or exhaustive search with backtracking; `ortools` (CP-SAT) is

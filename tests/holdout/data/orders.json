@@ -1,0 +1,263 @@
+{
+  "orders": [
+    {
+      "order_id": "Q1",
+      "customer": "Northgate Shirtworks",
+      "tier": 1,
+      "style": "SHT",
+      "fabric": "TWILL",
+      "fabric_units": 25,
+      "due_min": 145,
+      "inspection_code": 23,
+      "operations": [
+        {
+          "operation_id": "Q1-CUT",
+          "type": "CUT",
+          "base_min": 30
+        },
+        {
+          "operation_id": "Q1-SEW",
+          "type": "SEW",
+          "base_min": 75
+        },
+        {
+          "operation_id": "Q1-INSPECT",
+          "type": "INSPECT",
+          "base_min": 18
+        },
+        {
+          "operation_id": "Q1-FINISH",
+          "type": "FINISH",
+          "base_min": 22
+        }
+      ],
+      "rework_operation": {
+        "operation_id": "Q1-REWORK",
+        "type": "REWORK",
+        "base_min": 30
+      }
+    },
+    {
+      "order_id": "Q2",
+      "customer": "Halden Trouser Mills",
+      "tier": 1,
+      "style": "PNT",
+      "fabric": "TWILL",
+      "fabric_units": 35,
+      "due_min": 395,
+      "inspection_code": 35,
+      "operations": [
+        {
+          "operation_id": "Q2-CUT",
+          "type": "CUT",
+          "base_min": 28
+        },
+        {
+          "operation_id": "Q2-SEW",
+          "type": "SEW",
+          "base_min": 66
+        },
+        {
+          "operation_id": "Q2-INSPECT",
+          "type": "INSPECT",
+          "base_min": 14
+        },
+        {
+          "operation_id": "Q2-FINISH",
+          "type": "FINISH",
+          "base_min": 19
+        }
+      ],
+      "rework_operation": {
+        "operation_id": "Q2-REWORK",
+        "type": "REWORK",
+        "base_min": 26
+      }
+    },
+    {
+      "order_id": "Q3",
+      "customer": "Sable Headwear",
+      "tier": 2,
+      "style": "CAP",
+      "fabric": "FLEECE",
+      "fabric_units": 20,
+      "due_min": 95,
+      "inspection_code": 11,
+      "operations": [
+        {
+          "operation_id": "Q3-CUT",
+          "type": "CUT",
+          "base_min": 16
+        },
+        {
+          "operation_id": "Q3-SEW",
+          "type": "SEW",
+          "base_min": 38
+        },
+        {
+          "operation_id": "Q3-INSPECT",
+          "type": "INSPECT",
+          "base_min": 9
+        },
+        {
+          "operation_id": "Q3-FINISH",
+          "type": "FINISH",
+          "base_min": 12
+        }
+      ],
+      "rework_operation": {
+        "operation_id": "Q3-REWORK",
+        "type": "REWORK",
+        "base_min": 16
+      }
+    },
+    {
+      "order_id": "Q4",
+      "customer": "Vantage Field Gear",
+      "tier": 2,
+      "style": "PNT",
+      "fabric": "POPLIN",
+      "fabric_units": 18,
+      "due_min": 280,
+      "inspection_code": 30,
+      "operations": [
+        {
+          "operation_id": "Q4-CUT",
+          "type": "CUT",
+          "base_min": 24
+        },
+        {
+          "operation_id": "Q4-SEW",
+          "type": "SEW",
+          "base_min": 52
+        },
+        {
+          "operation_id": "Q4-INSPECT",
+          "type": "INSPECT",
+          "base_min": 11
+        },
+        {
+          "operation_id": "Q4-FINISH",
+          "type": "FINISH",
+          "base_min": 17
+        }
+      ],
+      "rework_operation": {
+        "operation_id": "Q4-REWORK",
+        "type": "REWORK",
+        "base_min": 24
+      }
+    },
+    {
+      "order_id": "Q5",
+      "customer": "Ridgeline Caps",
+      "tier": 3,
+      "style": "CAP",
+      "fabric": "FLEECE",
+      "fabric_units": 25,
+      "due_min": 80,
+      "inspection_code": 14,
+      "operations": [
+        {
+          "operation_id": "Q5-CUT",
+          "type": "CUT",
+          "base_min": 15
+        },
+        {
+          "operation_id": "Q5-SEW",
+          "type": "SEW",
+          "base_min": 34
+        },
+        {
+          "operation_id": "Q5-INSPECT",
+          "type": "INSPECT",
+          "base_min": 8
+        },
+        {
+          "operation_id": "Q5-FINISH",
+          "type": "FINISH",
+          "base_min": 10
+        }
+      ],
+      "rework_operation": {
+        "operation_id": "Q5-REWORK",
+        "type": "REWORK",
+        "base_min": 15
+      }
+    },
+    {
+      "order_id": "Q6",
+      "customer": "Larkspur Uniforms",
+      "tier": 3,
+      "style": "SHT",
+      "fabric": "POPLIN",
+      "fabric_units": 18,
+      "due_min": 280,
+      "inspection_code": 7,
+      "operations": [
+        {
+          "operation_id": "Q6-CUT",
+          "type": "CUT",
+          "base_min": 20
+        },
+        {
+          "operation_id": "Q6-SEW",
+          "type": "SEW",
+          "base_min": 44
+        },
+        {
+          "operation_id": "Q6-INSPECT",
+          "type": "INSPECT",
+          "base_min": 10
+        },
+        {
+          "operation_id": "Q6-FINISH",
+          "type": "FINISH",
+          "base_min": 14
+        }
+      ],
+      "rework_operation": {
+        "operation_id": "Q6-REWORK",
+        "type": "REWORK",
+        "base_min": 20
+      }
+    },
+    {
+      "order_id": "Q7",
+      "customer": "Cobalt Team Sports",
+      "tier": 2,
+      "style": "SHT",
+      "fabric": "FLEECE",
+      "fabric_units": 22,
+      "due_min": 175,
+      "inspection_code": 19,
+      "operations": [
+        {
+          "operation_id": "Q7-CUT",
+          "type": "CUT",
+          "base_min": 21
+        },
+        {
+          "operation_id": "Q7-SEW",
+          "type": "SEW",
+          "base_min": 47
+        },
+        {
+          "operation_id": "Q7-INSPECT",
+          "type": "INSPECT",
+          "base_min": 10
+        },
+        {
+          "operation_id": "Q7-FINISH",
+          "type": "FINISH",
+          "base_min": 13
+        }
+      ],
+      "rework_operation": {
+        "operation_id": "Q7-REWORK",
+        "type": "REWORK",
+        "base_min": 21
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "shift_end_min": 510,
+  "max_open_orders": 3,
+  "setup_worker_assisted": false,
+  "fabric_supply": {
+    "TWILL": 60,
+    "FLEECE": 45,
+    "POPLIN": 30
+  },
+  "acceptance_tolerances": {
+    "worker_idle_minutes": 180,
+    "machine_idle_minutes": 180
+  }
+}

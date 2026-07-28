@@ -1,0 +1,10 @@
+{
+  "machines": [
+    {"machine_id": "K1", "name": "Cutting table A", "operation_types": ["CUT"],               "available_from_min": 0,   "available_until_min": 510},
+    {"machine_id": "K2", "name": "Cutting table B", "operation_types": ["CUT"],               "available_from_min": 90,  "available_until_min": 510},
+    {"machine_id": "K3", "name": "Stitch line A",   "operation_types": ["SEW", "REWORK"],     "available_from_min": 0,   "available_until_min": 510},
+    {"machine_id": "K4", "name": "Stitch line B",   "operation_types": ["SEW"],               "available_from_min": 45,  "available_until_min": 450},
+    {"machine_id": "K5", "name": "QC bench",        "operation_types": ["INSPECT"],           "available_from_min": 0,   "available_until_min": 470},
+    {"machine_id": "K6", "name": "Press and pack",  "operation_types": ["FINISH", "REWORK"],  "available_from_min": 0,   "available_until_min": 510}
+  ]
+}

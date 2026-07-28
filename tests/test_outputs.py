@@ -4,11 +4,18 @@ Nothing in the agent's report is trusted: the full timeline is reconstructed
 from schedule.csv against the pristine instance data shipped with these tests,
 every hard constraint is re-checked, and every metric is recomputed before
 being compared against the proven lexicographic optimum.
+
+Beyond the submitted artifacts, the agent's own /app/solve.sh is executed twice:
+once against the delivered instance (reproducibility) and once against a
+held-out instance it has never seen (generalization).  A submission that
+hard-codes this instance's answer passes neither.
 """
 
 import hashlib
 import json
 import os
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -24,10 +31,15 @@ from verifier_core import (  # noqa: E402
 
 APP_DIR = Path(os.environ.get("APP_DIR", "/app"))
 PRISTINE_DATA = TEST_DIR / "data"
+HOLDOUT_DIR = TEST_DIR / "holdout"
 
-# Proven lexicographic optimum for this instance (exact CP-SAT, every stage
-# solved to OPTIMAL).  Components 1-6 must be matched exactly; 7-8 within the
-# absolute tolerances published in data/factory.json.
+# Wall-clock budget for each re-run of the agent's solver, matching the value
+# published in instruction.md.
+SOLVER_TIMEOUT_SEC = int(os.environ.get("SOLVER_TIMEOUT_SEC", "600"))
+
+# Proven lexicographic optimum for the delivered instance (exact CP-SAT, every
+# stage solved to OPTIMAL).  Components 1-6 must be matched exactly; 7-8 within
+# the absolute tolerances published in data/factory.json.
 EXPECTED_OPTIMUM = {
     "tier1_completed": 2,
     "tier2_completed": 2,
@@ -39,10 +51,7 @@ EXPECTED_OPTIMUM = {
     "machine_idle_minutes": 1457,
 }
 EXACT_KEYS = REPORT_OBJECTIVE_KEYS[:6]
-TOLERANCE_KEYS = {
-    "worker_idle_minutes": "worker_idle_minutes",
-    "machine_idle_minutes": "machine_idle_minutes",
-}
+TOLERANCE_KEYS = ("worker_idle_minutes", "machine_idle_minutes")
 
 DATA_SHA256 = {
     "factory.json": "29a9fe35cd0eff68143c6e95dbb454f81881b374f72bba05f7434dd24e81a5ba",
@@ -53,16 +62,106 @@ DATA_SHA256 = {
 }
 
 
-@pytest.fixture(scope="module")
+# --------------------------------------------------------------------------
+# Fixtures
+# --------------------------------------------------------------------------
+
+@pytest.fixture(scope="session")
 def instance():
     return Instance(PRISTINE_DATA)
 
 
-@pytest.fixture(scope="module")
-def verified(instance):
-    rows = read_schedule_csv(APP_DIR / "schedule.csv")
+@pytest.fixture(scope="session", autouse=True)
+def primary_outputs(tmp_path_factory):
+    """Snapshot the submitted artifacts before any solver re-run can overwrite
+    them.  Autouse + session scope so the copy happens before the first test,
+    whatever order the tests are selected in."""
+    snap = tmp_path_factory.mktemp("submitted")
+    for name in ("schedule.csv", "report.json"):
+        src = APP_DIR / name
+        if src.exists():
+            shutil.copy2(src, snap / name)
+    return snap
+
+
+@pytest.fixture(scope="session")
+def verified(instance, primary_outputs):
+    rows = read_schedule_csv(primary_outputs / "schedule.csv")
     return verify_schedule(instance, rows)
 
+
+# --------------------------------------------------------------------------
+# Shared assertions
+# --------------------------------------------------------------------------
+
+def assert_matches_optimum(metrics, optimum, tolerances, label):
+    """Objective components 1-6 exactly, 7-8 within the published tolerance."""
+    for key in EXACT_KEYS:
+        assert metrics["objective"][key] == optimum[key], (
+            f"{label}: {key} is {metrics['objective'][key]}, "
+            f"proven optimum is {optimum[key]}")
+    for key in TOLERANCE_KEYS:
+        got, ref, tol = metrics["objective"][key], optimum[key], tolerances[key]
+        assert abs(got - ref) <= tol, (
+            f"{label}: {key} is {got}, reference optimum is {ref}, "
+            f"published tolerance is +/-{tol}")
+
+
+def run_agent_solver(data_dir, out_dir, label):
+    """Execute the agent's /app/solve.sh under the published CLI contract."""
+    script = APP_DIR / "solve.sh"
+    assert script.exists(), "missing /app/solve.sh"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        proc = subprocess.run(
+            ["bash", str(script), str(data_dir), str(out_dir)],
+            cwd=str(APP_DIR), capture_output=True, text=True,
+            timeout=SOLVER_TIMEOUT_SEC)
+    except subprocess.TimeoutExpired:
+        pytest.fail(
+            f"{label}: /app/solve.sh exceeded the published "
+            f"{SOLVER_TIMEOUT_SEC}s budget")
+    if proc.returncode != 0:
+        pytest.fail(
+            f"{label}: /app/solve.sh exited {proc.returncode}\n"
+            f"--- stdout ---\n{proc.stdout[-4000:]}\n"
+            f"--- stderr ---\n{proc.stderr[-4000:]}")
+
+    schedule = out_dir / "schedule.csv"
+    report = out_dir / "report.json"
+    assert schedule.exists(), (
+        f"{label}: /app/solve.sh did not write schedule.csv into the OUT_DIR it "
+        "was given (it must honour `solve.sh [DATA_DIR] [OUT_DIR]`, not write to "
+        "a fixed path)")
+    assert report.exists(), (
+        f"{label}: /app/solve.sh did not write report.json into the OUT_DIR it "
+        "was given")
+    return schedule, report
+
+
+def check_generated_instance(data_dir, out_dir, optimum, label):
+    """Full pipeline check on a freshly generated solution."""
+    schedule, report = run_agent_solver(data_dir, out_dir, label)
+    ins = Instance(data_dir)
+    try:
+        metrics = verify_schedule(ins, read_schedule_csv(schedule))
+    except VerificationError as exc:
+        pytest.fail(f"{label}: hard-constraint violation: {exc}")
+    reported = json.loads(report.read_text())
+    assert reported.get("objective") == metrics["objective"], (
+        f"{label}: report.json objective does not match the independently "
+        f"reconstructed timeline.\nreported: {reported.get('objective')}\n"
+        f"reconstructed: {metrics['objective']}")
+    assert reported.get("orders") == metrics["orders"], (
+        f"{label}: report.json orders section does not match the independently "
+        "reconstructed timeline")
+    assert_matches_optimum(
+        metrics, optimum, ins.factory["acceptance_tolerances"], label)
+
+
+# --------------------------------------------------------------------------
+# Integrity of the shipped inputs
+# --------------------------------------------------------------------------
 
 def test_input_data_unmodified():
     for name, expected in DATA_SHA256.items():
@@ -73,6 +172,18 @@ def test_input_data_unmodified():
         actual = hashlib.sha256(app_copy.read_bytes()).hexdigest()
         assert actual == expected, f"/app/data/{name} was modified"
 
+
+def test_holdout_instance_unmodified():
+    """The pinned optimum is only meaningful for the exact held-out data."""
+    pinned = json.loads((HOLDOUT_DIR / "optimum.json").read_text())
+    for name, expected in pinned["data_sha256"].items():
+        actual = hashlib.sha256((HOLDOUT_DIR / "data" / name).read_bytes()).hexdigest()
+        assert actual == expected, f"tests/holdout/data/{name} corrupted"
+
+
+# --------------------------------------------------------------------------
+# The submitted artifacts
+# --------------------------------------------------------------------------
 
 def test_required_output_files_exist():
     assert (APP_DIR / "schedule.csv").exists(), "missing /app/schedule.csv"
@@ -86,21 +197,21 @@ def test_solver_script_exists_and_is_executable():
     assert script.stat().st_size > 0, "/app/solve.sh is empty"
 
 
-def test_schedule_csv_parses():
-    rows = read_schedule_csv(APP_DIR / "schedule.csv")
+def test_schedule_csv_parses(primary_outputs):
+    rows = read_schedule_csv(primary_outputs / "schedule.csv")
     assert rows, "schedule.csv contains no activities"
 
 
-def test_schedule_is_feasible(instance):
-    rows = read_schedule_csv(APP_DIR / "schedule.csv")
+def test_schedule_is_feasible(instance, primary_outputs):
+    rows = read_schedule_csv(primary_outputs / "schedule.csv")
     try:
         verify_schedule(instance, rows)
     except VerificationError as e:
         pytest.fail(f"hard-constraint violation: {e}")
 
 
-def test_report_matches_reconstruction(verified):
-    report_path = APP_DIR / "report.json"
+def test_report_matches_reconstruction(verified, primary_outputs):
+    report_path = primary_outputs / "report.json"
     assert report_path.exists(), "missing /app/report.json"
     report = json.loads(report_path.read_text())
     assert set(report) >= {"orders", "objective"}, "report.json missing sections"
@@ -144,10 +255,35 @@ def test_setup_minutes_optimal(verified):
 
 def test_idle_minutes_within_tolerance(instance, verified):
     tolerances = instance.factory["acceptance_tolerances"]
-    for key in ("worker_idle_minutes", "machine_idle_minutes"):
+    for key in TOLERANCE_KEYS:
         got = verified["objective"][key]
         ref = EXPECTED_OPTIMUM[key]
         tol = tolerances[key]
         assert abs(got - ref) <= tol, (
             f"{key}: got {got}, reference optimum is {ref}, "
             f"published tolerance is +/-{tol}")
+
+
+# --------------------------------------------------------------------------
+# The solver itself: reproducibility, then generalization
+# --------------------------------------------------------------------------
+
+def test_solver_reproduces_delivered_instance(tmp_path, primary_outputs):
+    """`solve.sh /app/data OUT` must regenerate an optimal solution."""
+    check_generated_instance(
+        APP_DIR / "data", tmp_path / "rerun", EXPECTED_OPTIMUM,
+        "reproducibility re-run on the delivered instance")
+
+
+def test_solver_generalizes_to_holdout_instance(tmp_path, primary_outputs):
+    """The decisive anti-hard-coding check: same rules, unseen data.
+
+    The instance is copied out of the tests tree first so that a solver which
+    ignores its DATA_DIR argument cannot stumble onto it by path.
+    """
+    pinned = json.loads((HOLDOUT_DIR / "optimum.json").read_text())
+    staged = tmp_path / "holdout_data"
+    shutil.copytree(HOLDOUT_DIR / "data", staged)
+    check_generated_instance(
+        staged, tmp_path / "holdout_out", pinned["proven_optimum"],
+        "held-out instance")

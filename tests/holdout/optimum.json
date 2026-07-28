@@ -1,0 +1,20 @@
+{
+  "description": "Held-out instance for the Garment Factory Shift Puzzle. Same rules as the delivered instance, different topology: 7 orders, 5 workers, 6 machines, different style codes and fabric names, REWORK eligible on the finishing machine, two cutting tables, two rework orders.",
+  "proven_optimum": {
+    "tier1_completed": 2,
+    "tier2_completed": 3,
+    "tier3_completed": 0,
+    "weighted_tardiness": 610,
+    "unfinished_base_minutes": 155,
+    "setup_minutes": 169,
+    "worker_idle_minutes": 1507,
+    "machine_idle_minutes": 2063
+  },
+  "data_sha256": {
+    "factory.json": "9a2c6e0892f983b9addaf54888c2606a6944fa21ab77f91fe39126ce30d86f90",
+    "machines.json": "594322176ec176e6b0b140ecec038a369a694cbffc50ce98a153a174dbc58867",
+    "orders.json": "669290637724ab514f5f32eed1b57714b0614f163846808429f3be499287d373",
+    "setup_matrix.json": "7a1d9fd2b6d37ab68d746c4f7e764504d9e17178055f284886714ed5bfc625c7",
+    "workers.json": "62572e0e6bf5c243dd012cd1567488521257186cebd04f2e65bc3713eedbdb25"
+  }
+}

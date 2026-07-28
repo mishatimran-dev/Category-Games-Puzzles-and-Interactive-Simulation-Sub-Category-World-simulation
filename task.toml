@@ -12,9 +12,10 @@ tags = [
     "constraint-programming",
     "lexicographic-optimization",
     "deterministic-simulation",
+    "generalization",
 ]
-expert_time_estimate_min = 480
-junior_time_estimate_min = 720
+expert_time_estimate_min = 600
+junior_time_estimate_min = 900
 
 [environment]
 build_timeout_sec = 1200.0
@@ -23,4 +24,6 @@ build_timeout_sec = 1200.0
 timeout_sec = 5400.0
 
 [verifier]
-timeout_sec = 600.0
+# Covers two re-runs of the agent's solver (600 s budget each, published in
+# instruction.md) plus reconstruction of every submitted timeline.
+timeout_sec = 1800.0
